@@ -1,0 +1,35 @@
+{
+  "name": "employee-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "员工管理系统",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "init-db": "node -e \"require('dotenv').config();require('mysql2/promise').createPool({host:process.env.DB_HOST,port:Number(process.env.DB_PORT),user:process.env.DB_USER,password:process.env.DB_PASSWORD,multipleStatements:true}).getConnection().then(async c=>{await c.query(require('fs').readFileSync('schema.sql','utf8'));console.log('schema applied');c.release();process.exit(0)}).catch(e=>{console.error(e.message);process.exit(1)})\""
+  },
+  "keywords": [
+    "employee",
+    "management",
+    "express",
+    "mysql",
+    "coursework"
+  ],
+  "author": "何浩然",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^8.0.0",
+    "mysql2": "^3.22.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

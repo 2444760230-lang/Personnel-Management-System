@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登录 - 员工管理系统</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card-wrap">
+      <div class="login-brand">
+        <div class="brand-icon">
+          <span class="brand-icon-text">HR</span>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>员工管理系统</h2>
+        </div>
+
+        <div class="role-selector">
+          <button type="button" class="role-btn active" data-role="admin">管理员</button>
+          <button type="button" class="role-btn" data-role="staff">员工</button>
+        </div>
+
+        <div class="login-form">
+          <div class="input-group">
+            <label for="username">用户名</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <input id="username" type="text" placeholder="请输入用户名" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">密码</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input id="password" type="password" placeholder="请输入密码" autocomplete="current-password" />
+              <button type="button" class="toggle-password" id="togglePassword" aria-label="显示密码">
+                <svg class="eye-open"><use href="#icon-eye-open"/></svg>
+                <svg class="eye-closed" style="display:none;"><use href="#icon-eye-closed"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="remember-row">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="rememberMe" />
+              <span class="checkmark"></span>
+              <span>记住我的登录状态</span>
+            </label>
+          </div>
+
+          <button id="btnLogin" class="login-btn" type="button">
+            <span class="btn-text">登 录</span>
+            <span class="btn-loader"></span>
+          </button>
+        </div>
+
+        <p id="msg" class="error-msg" role="alert" aria-live="polite"></p>
+      </div>
+
+      <p class="login-footer">© 2520242147 员工管理系统 · 保留所有权利</p>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+</html>

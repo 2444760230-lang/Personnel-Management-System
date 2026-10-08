@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>角色管理 · 员工管理系统</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <section class="toolbar">
+        <div class="toolbar-filters">
+          <p class="toolbar-hint">RBAC · 配置每个角色能看的菜单</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btnCreateNew" class="primary" type="button">+ 新建角色</button>
+        </div>
+      </section>
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 60px;">ID</th>
+              <th>代码</th>
+              <th>名称</th>
+              <th style="width: 100px;">数据范围</th>
+              <th style="width: 100px;">菜单数</th>
+              <th style="width: 240px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- 分配菜单抽屉 -->
+  <div id="assignDrawer" class="drawer hidden">
+    <div class="drawer-card drawer-card-wide">
+      <div class="drawer-header">
+        <h2 id="assignTitle">分配菜单</h2>
+        <button id="btnAssignClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="assignForm">
+        <ul id="menuList" class="menu-check-list"></ul>
+        <div class="actions">
+          <button type="button" id="btnAssignCancel" class="ghost">取消</button>
+          <button type="submit" class="primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 新建角色抽屉 -->
+  <div id="createDrawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2>新建角色</h2>
+        <button id="btnCreateClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="createForm">
+        <div class="grid">
+          <label>角色代码
+            <input name="code" required maxlength="30" placeholder="如: project_manager" autocomplete="off" />
+          </label>
+          <label>角色名称
+            <input name="name" required maxlength="50" placeholder="如: 项目经理" autocomplete="off" />
+          </label>
+          <label>数据范围
+            <select name="data_scope" required>
+              <option value="all">all · 全部数据</option>
+              <option value="dept">dept · 本部门</option>
+              <option value="self">self · 仅自己</option>
+            </select>
+          </label>
+          <label style="grid-column: 1 / -1;">备注
+            <input name="remark" maxlength="200" placeholder="选填" autocomplete="off" />
+          </label>
+        </div>
+        <p id="createMsg" class="error" role="alert" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="btnCreateCancel" class="ghost">取消</button>
+          <button type="submit" class="primary">创建</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/roles.js"></script>
+  <script src="./js/roles-init.js"></script>
+</body>
+</html>

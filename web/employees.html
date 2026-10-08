@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>员工 · 员工管理系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar" id="sidebar" aria-label="主导航"></aside>
+
+    <div class="main">
+      <section class="stats-bar" id="statsGrid">
+      <div class="stat-item">
+        <p class="stat-label">员工总数</p>
+        <h2 id="statTotal">-</h2>
+      </div>
+      <div class="stat-item">
+        <p class="stat-label">平均薪资</p>
+        <h2 id="statAvgSalary">-</h2>
+      </div>
+      <div class="stat-item">
+        <p class="stat-label">最多部门</p>
+        <h2 id="statTopDept">-</h2>
+      </div>
+      <div class="stat-item">
+        <p class="stat-label">性别占比</p>
+        <h2 id="statGender">-</h2>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-filters">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="searchInput" placeholder="搜索姓名/电话/职位" aria-label="搜索员工" />
+        </div>
+        <select id="departmentInput" aria-label="按部门筛选"><option value="">全部部门</option><option value="__unassigned__">未分配</option></select>
+      </div>
+      <div class="toolbar-actions">
+        <button id="btnSearch" class="ghost">查询</button>
+        <button id="btnAdd" class="primary">新增员工</button>
+        <details class="more-actions">
+          <summary>更多 ▾</summary>
+          <div class="more-menu">
+            <button id="btnExport" class="ghost">导出 CSV</button>
+            <button id="btnImport" class="ghost">导入 CSV/JSON</button>
+            <button id="btnTemplate" class="ghost">下载模板</button>
+            <input id="importFile" type="file" accept=".csv,.json" hidden />
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table aria-label="员工列表">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="id" aria-sort="none">登录账号<span class="sort-ind"></span></th>
+            <th class="sortable" data-sort="name" aria-sort="none">姓名<span class="sort-ind"></span></th>
+            <th class="sortable" data-sort="department" aria-sort="none">部门<span class="sort-ind"></span></th>
+            <th class="sortable" data-sort="title" aria-sort="none">职位<span class="sort-ind"></span></th>
+            <th class="sortable" data-sort="salary" aria-sort="none">薪资<span class="sort-ind"></span></th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="pagination">
+      <button id="btnFirst" class="ghost">首页</button>
+      <button id="btnPrev" class="ghost">上一页</button>
+      <span id="pageInfo"></span>
+      <button id="btnNext" class="ghost">下一页</button>
+      <button id="btnLast" class="ghost">尾页</button>
+    </section>
+  </div>
+
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-card">
+      <h2 id="drawerTitle">新增员工</h2>
+      <form id="employeeForm">
+        <div class="grid">
+          <label>姓名<input name="name" required maxlength="50" /></label>
+          <label>性别
+            <select name="gender">
+              <option value="">未选择</option>
+              <option value="男">男</option>
+              <option value="女">女</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label>年龄<input name="age" type="number" min="18" max="65" /></label>
+          <label>电话<input name="phone" maxlength="20" /></label>
+          <label>部门<select name="department"><option value="">加载中...</option></select></label>
+          <label>职位<input name="title" maxlength="50" /></label>
+          <label>薪资<input name="salary" type="number" min="0" step="0.01" /></label>
+          <label>入职日期<input name="hireDate" type="text" placeholder="年/月/日" maxlength="10" autocomplete="off" /></label>
+          <label>出生日期<input name="birthDate" type="text" placeholder="年/月/日" maxlength="10" autocomplete="off" /></label>
+        </div>
+        <p id="formMsg" class="error" role="alert" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="btnCancel" class="ghost">取消</button>
+          <button type="submit" class="primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detailDrawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2>员工详情</h2>
+        <button id="btnDetailClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div class="detail-grid">
+        <div>
+          <p class="detail-label">姓名</p>
+          <p id="detailName">-</p>
+        </div>
+        <div>
+          <p class="detail-label">性别</p>
+          <p id="detailGender">-</p>
+        </div>
+        <div>
+          <p class="detail-label">年龄</p>
+          <p id="detailAge">-</p>
+        </div>
+        <div>
+          <p class="detail-label">电话</p>
+          <p id="detailPhone">-</p>
+        </div>
+        <div>
+          <p class="detail-label">部门</p>
+          <p id="detailDepartment">-</p>
+        </div>
+        <div>
+          <p class="detail-label">职位</p>
+          <p id="detailTitle">-</p>
+        </div>
+        <div>
+          <p class="detail-label">薪资</p>
+          <p id="detailSalary">-</p>
+        </div>
+        <div>
+          <p class="detail-label">入职日期</p>
+          <p id="detailHireDate">-</p>
+        </div>
+        <div>
+          <p class="detail-label">出生日期</p>
+          <p id="detailBirthDate">-</p>
+        </div>
+        <div>
+          <p class="detail-label">登录账号</p>
+          <p id="detailAccount">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="accountDrawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2 id="accountTitle">设置登录账号</h2>
+        <button id="btnAccountClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="accountForm">
+        <div class="grid">
+          <label>登录账号<input name="username" required maxlength="50" autocomplete="off" readonly /></label>
+          <label>密码
+            <div class="account-pw-wrap">
+              <input name="password" type="password" required autocomplete="new-password" />
+              <button type="button" id="accountToggle" class="account-pw-toggle" aria-label="显示密码">
+                <svg class="eye-open"><use href="#icon-eye-open"/></svg>
+                <svg class="eye-closed" style="display:none;"><use href="#icon-eye-closed"/></svg>
+              </button>
+            </div>
+            <p class="account-pw-hint">至少 4 位</p>
+          </label>
+        </div>
+        <p id="accountMsg" class="error" role="alert" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="btnAccountCancel" class="ghost">取消</button>
+          <button type="submit" class="primary">保存</button>
+        </div>
+      </form>
+    </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/employees.js"></script>
+</body>
+</html>

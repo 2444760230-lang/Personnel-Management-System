@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>部门管理 - 员工管理系统</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar" id="sidebar" aria-label="主导航"></aside>
+
+    <div class="main">
+      <section class="toolbar">
+        <div class="toolbar-filters">
+          <p class="toolbar-hint">点击行查看该部门下的员工</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btnAdd" class="primary">新增部门</button>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="dept_id" style="width: 80px;" aria-sort="none">部门 ID<span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="dept_name" aria-sort="none">部门名称<span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="member_count" style="width: 120px;" aria-sort="none">员工人数<span class="sort-ind"></span></th>
+              <th style="width: 200px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- 新增部门的抽屉 -->
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2 id="drawerTitle">新增部门</h2>
+        <button id="btnCancel" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="deptForm">
+        <div class="grid">
+          <label>部门名称<input name="deptName" required maxlength="50" autocomplete="off" /></label>
+        </div>
+        <p id="formMsg" class="error" role="alert" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="btnCancelForm" class="ghost">取消</button>
+          <button type="submit" class="primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 部门详情抽屉: 改名字 + 增删员工 -->
+  <div id="detailDrawer" class="drawer hidden">
+    <div class="drawer-card drawer-card-wide">
+      <div class="drawer-header">
+        <h2 id="detailTitle">部门详情</h2>
+        <button id="btnDetailClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+
+      <!-- 改名字 -->
+      <section class="detail-section">
+        <h3 class="detail-section-title">部门名称</h3>
+        <form id="renameForm" class="detail-rename">
+          <input name="deptName" required maxlength="50" autocomplete="off" />
+          <button type="submit" class="primary">保存</button>
+        </form>
+        <p id="renameMsg" class="form-msg" role="alert" aria-live="polite"></p>
+      </section>
+
+      <!-- 该部门员工 -->
+      <section class="detail-section">
+        <div class="detail-section-head">
+          <h3 class="detail-section-title">部门员工 (<span id="memberCount">0</span>)</h3>
+          <button id="btnAddMember" type="button" class="primary">+ 添加员工</button>
+        </div>
+        <ul id="memberList" class="member-list"></ul>
+        <p id="memberMsg" class="form-msg" role="alert" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- 添加员工抽屉: 列出不在本部门的员工, 选一个加进来 -->
+  <div id="addMemberDrawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2 id="addMemberTitle">添加员工</h2>
+        <button id="btnAddMemberClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <input id="addMemberSearch" type="text" placeholder="搜索姓名/工号/职位" class="search-input" />
+      <ul id="candidateList" class="member-list"></ul>
+    </div>
+  </div>
+
+  <!-- 部门员工列表的抽屉 (从表格行点进来的"查看员工") -->
+  <div id="membersDrawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2 id="membersTitle">部门员工</h2>
+        <button id="btnMembersClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div id="membersContent" class="members-content"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/departments.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用户管理 · 员工管理系统</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <section class="toolbar">
+        <div class="toolbar-filters">
+          <p class="toolbar-hint">查看所有用户的角色分配</p>
+        </div>
+      </section>
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>账号</th>
+              <th>姓名</th>
+              <th>部门</th>
+              <th>职位</th>
+              <th>角色</th>
+              <th style="width: 140px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- 分配角色抽屉 -->
+  <div id="assignDrawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2 id="assignTitle">分配角色</h2>
+        <button id="btnAssignClose" class="drawer-close" aria-label="关闭">
+          <svg><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <p id="assignHint" class="toolbar-hint" style="margin: 0 0 12px 0;"></p>
+      <form id="assignForm">
+        <ul id="roleList" class="menu-check-list"></ul>
+        <p id="assignMsg" class="error" role="alert" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="btnAssignCancel" class="ghost">取消</button>
+          <button type="submit" class="primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/users.js"></script>
+  <script src="./js/users-init.js"></script>
+</body>
+</html>
